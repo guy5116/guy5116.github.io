@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>guy5116 on GitHub</title>
+<meta name="claude:search" content="A developer portfolio site for the GitHub account guy5116. The name is built from blocks on a live snake board where a computer plays and visitors can place the food. Below are featured projects with charts and screenshots, and a filterable list of every public repository. White, black, pure blue and red, like the original game.">
+<meta name="description" content="Projects by guy5116: a snake that teaches itself to play, a desktop music player, a fifteen-language speed test and more.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#4a4a55,#b4b4c0);
+  --rule:light-dark(#d5d5de,#33333d);--track:light-dark(#ececf2,#1d1d24);
+  --blue:light-dark(#0000ff,#0000d6);--link:light-dark(#0000ff,#7fa8ff);--red:light-dark(#c80000,#ff4a3d);
+  /* the four colours below are the ones in snake.py */
+  --body1:#0000ff;--body2:#0064ff;--food:light-dark(#c80000,#e01010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:clamp(24px,2.6vw,30px);line-height:1.12;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,112px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.copy p{max-width:62ch;margin-top:18px}
+.copy a{display:inline-block;margin-top:20px;font-weight:600;padding-block:8px}
+.note{font-size:14px;color:var(--soft)}
+
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:10px}
+nav a{color:inherit;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{text-decoration:underline}
+nav ul{display:flex;gap:24px}
+
+canvas{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding-block:8px 48px}
+.under p:first-child{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.01em;max-width:24em}
+.play{display:flex;align-items:center;gap:18px}
+.play b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:none;border:2px solid var(--ink);min-height:44px;padding:0 18px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.under .note{grid-column:1/-1;max-width:78ch}
+
+.snake{background:var(--blue);color:#fff}
+.snake a{color:#fff}
+.snake .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
+.snake figcaption,.snake .note{color:#dbe2ff;font-size:15px;margin-top:12px}
+.snake .bars{grid-column:1/-1;--fill:#7f9cff;--best:#fff;--track:#0000a8;--soft:#dbe2ff}
+
+.bars li{display:grid;grid-template-columns:11.5em minmax(0,1fr) 7.2em;gap:16px;align-items:center;padding-block:7px}
+.bars i{display:block;height:22px;background:var(--track)}
+.bars i::before{content:"";display:block;height:100%;width:max(3px,var(--w));background:var(--fill,var(--ink))}
+.bars .hit i::before{background:var(--best,var(--red))}
+.bars .hit{font-weight:700}
+.bars b{font-weight:inherit;font-variant-numeric:tabular-nums}
+
+.nusic{background:#1a1511;color:#f6efe6;overflow:clip}
+.nusic a{color:#f8ac4b}
+.nusic .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;align-items:center}
+.nusic .shot{margin-right:calc((min(1240px,100vw - 40px) - 100vw)/2)}
+.nusic .shot img{width:100%;border-radius:10px 0 0 10px;border:1px solid #3a322a;border-right:0}
+.nusic .more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center;margin-top:clamp(32px,5vw,64px)}
+.nusic .more img{border-radius:10px;border:1px solid #3a322a}
+.nusic .more li{padding-block:14px;border-top:1px solid #3a322a}
+.nusic .more li:last-child{border-bottom:1px solid #3a322a}
+.nusic figcaption{font-size:14px;color:#c4b8a9;margin-top:10px}
+
+.speed .copy{margin-bottom:40px}
+.speed .note{margin-top:20px;max-width:78ch}
+
+.pair{padding-top:0}
+.pair .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px}
+.pair article{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column}
+.pair .copy a{margin-top:12px}
+.pair .bars,.goals{margin-top:24px}
+.pair .bars li{grid-template-columns:8.6em minmax(0,1fr) 3em}
+.goals li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding-block:11px;border-bottom:1px solid var(--rule)}
+.goals span{font-weight:600}
+.goals .todo span{color:var(--red)}
+
+.repos{padding-top:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-block:28px 20px}
+.list a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 6.5em 7em;gap:6px 24px;align-items:baseline;padding-block:15px;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+.list li:last-child a{border-bottom:1px solid var(--rule)}
+.list b{font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.list a:hover b{color:var(--link);text-decoration:underline}
+.list span{color:var(--soft)}
+.list time{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+
+footer{background:var(--blue);color:#fff}
+footer .wrap{padding-block:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
+footer a{color:#fff;font-size:clamp(24px,3.4vw,38px);font-weight:700;letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere}
+footer p{font-size:15px;color:#dbe2ff}
+
+@media(max-width:860px){
+  .snake .wrap,.nusic .grid,.nusic .more,.pair .wrap{grid-template-columns:minmax(0,1fr)}
+  .list a{grid-template-columns:minmax(0,1fr) auto}
+  .list b{grid-column:1}.list time{grid-column:2;grid-row:1}
+  .list .d{grid-column:1/-1;grid-row:2}.list .l{grid-column:1/-1;font-size:15px}
+}
+@media(max-width:600px){
+  .under{grid-template-columns:minmax(0,1fr)}
+  .bars li,.pair .bars li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .bars i{grid-column:1/-1;grid-row:2;height:16px}
+  nav ul{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <ul><li><a href="#repos">All repos</a></li><li><a href="https://github.com/guy5116">GitHub profile</a></li></ul>
+  </nav>
+  <h1 class="sr">guy5116</h1>
+  <canvas id="board" role="img" aria-label="The name guy5116 built from blocks, with a computer-controlled snake moving around the letters to reach its food"></canvas>
+  <div class="wrap under">
+    <p>Computer science major and software engineer.</p>
+    <div class="play"><span>Score <b id="score">0</b></span><button id="toggle" type="button">Pause</button></div>
+    <p class="note">The computer is playing. Click the board to move the food. It takes the shortest safe way there, the same hand-written rule that the snake project below uses as its baseline.</p>
+  </div>
+</header>
+
+<main id="projects">
+  <section class="snake band"><div class="wrap">
+    <div class="copy">
+      <h2>A snake that teaches itself to play</h2>
+      <p>A small neural network learns the basics from scratch. A second one, which sees the whole board, builds on it. After about 45 minutes of training on a normal CPU it averages 628 points out of a possible 765.</p>
+      <p>Written in Python with PyTorch, using Double DQN and then PPO.</p>
+      <a href="https://github.com/guy5116/snake">See snake on GitHub</a>
+    </div>
+    <figure>
+      <img src="snake-late-game.png" width="940" height="480" alt="A late game at score 602: the snake fills most of the board, beside a panel showing how likely each move is">
+      <figcaption>A late game at 602 points. The panel shows why the network picked each move.</figcaption>
+    </figure>
+    <div class="bars">
+      <ol id="scores"></ol>
+      <p class="note">Average score per player. A full bar is a perfect game of 765.</p>
+    </div>
+  </div></section>
+
+  <section class="nusic band">
+    <div class="wrap grid">
+      <div class="copy">
+        <h2>Nusic, a music player that keeps your files yours</h2>
+        <p>A desktop app that plays the music you already have and adds more when you paste a link. No account, no tracking, and everything stays in normal folders on your computer.</p>
+        <p>Built with Electron and TypeScript. It's still in progress, so there is no installer yet.</p>
+        <a href="https://github.com/guy5116/nusic">See nusic on GitHub</a>
+      </div>
+      <figure class="shot"><img src="nusic-albums.webp" width="1440" height="900" alt="Nusic's album view with a grid of covers, a sidebar and a now-playing bar"></figure>
+    </div>
+    <div class="wrap more">
+      <ul>
+        <li>Imports playlists from Spotify, YouTube Music, Apple Music, Deezer and more</li>
+        <li>Gapless playback, crossfade and a 10-band equalizer</li>
+        <li>Six themes, or colors that follow the album art</li>
+        <li>A Library Doctor that finds duplicates, missing covers and broken files</li>
+      </ul>
+      <figure><img src="nusic-stage.webp" width="1440" height="900" loading="lazy" alt="Nusic's full-screen Stage view"><figcaption>Stage, the full-screen view</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="speed band"><div class="wrap">
+    <div class="copy">
+      <h2>An overnight job in C takes Python almost nine days</h2>
+      <p>Speed-Test runs the same six algorithms in fifteen languages, from x86-64 assembly to COBOL, and turns the gap into time you can feel.</p>
+      <a href="https://github.com/guy5116/Speed-Test">See Speed-Test on GitHub</a>
+    </div>
+    <ol class="bars" id="speeds"></ol>
+    <p class="note">How long an 8-hour C job would take in each language. From the sample run in the README: eight of the languages, four of the benchmarks, on a 12-core x86-64 Linux machine.</p>
+  </div></section>
+
+  <section class="pair band"><div class="wrap">
+    <article class="copy">
+      <h3>Predicting who earns over $50K from census data</h3>
+      <p>A data mining course project by a team of four. Six models were compared on the same data, and XGBoost came out ahead.</p>
+      <ol class="bars" id="models"></ol>
+      <p class="note">F1 score in percent, 10-fold cross-validation.</p>
+      <a href="https://github.com/guy5116/DataMining-Census-Project">See the census project on GitHub</a>
+    </article>
+    <article class="copy">
+      <h3>Swapline, shift swaps between coworkers</h3>
+      <p>A scheduling site for employees and managers, built with Express and MySQL. The schedule logic is done. Swapping comes next.</p>
+      <ul class="goals">
+        <li>Employees see their schedule <span>Logic done</span></li>
+        <li>Managers see every schedule <span>Logic done</span></li>
+        <li>Managers add, edit and delete shifts <span>Logic done</span></li>
+        <li class="todo">Employees swap with a coworker <span>Not started</span></li>
+        <li class="todo">Managers approve swaps <span>Not started</span></li>
+      </ul>
+      <a href="https://github.com/guy5116/swapline">See swapline on GitHub</a>
+    </article>
+  </div></section>
+
+  <section class="repos band" id="repos"><div class="wrap">
+    <h2>Every public repo</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by main language"></div>
+    <ul class="list" id="list"></ul>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <a href="https://github.com/guy5116">github.com/guy5116</a>
+  <p>On GitHub since October 2022.<br><span id="asof">Repo list as of December 22, 2026.</span></p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---------- Charts ---------- */
+const bars = (id, max, rows) => $(id).innerHTML = rows.map(([name, n, text, hit]) =>
+  `<li${hit ? ' class="hit"' : ''}><span>${name}</span><i style="--w:${n / max * 100}%"></i><b>${text ?? n}</b></li>`).join('');
+bars('scores', 765, [['First version', 108], ['Hand-written rule', 385], ['Small network', 389], ['Board network', 628, 628, 1]]);
+bars('speeds', 215, [['C', 8, '8 hr'], ['Go', 8.18, '8 hr 11 min'], ['Rust', 8.37, '8 hr 22 min'], ['Java', 8.8, '8 hr 48 min'],
+  ['C++', 9.6, '9 hr 36 min'], ['JavaScript', 14.47, '14 hr 28 min'], ['Lua', 52, '2 days 4 hr'], ['Python', 215, '8 days 23 hr', 1]]);
+bars('models', 100, [['XGBoost', 71.1, 71.1, 1], ['Random forest', 66.9], ['SVM', 63.7], ['Extra trees', 63.4], ['Decision tree', 62.3], ['KNN', 61.4]]);
+
+/* ---------- Repo list ----------
+   This saved copy is always shown first. Where the page is allowed to reach GitHub
+   (for example on GitHub Pages), refresh() replaces it with the live list. */
+let repos = [
+  ['snake', 'A neural network that learns to play Snake', 'Python', '2026-12-22'],
+  ['nusic', 'Desktop music player built with Electron', 'TypeScript', '2026-12-19'],
+  ['cpp-learning', 'Learning C++', '', '2026-12-05'],
+  ['DataMining-Census-Project', 'Six models predicting income from census data', 'Python', '2026-12-01'],
+  ['swapline', 'Schedule swapping for employees and managers', 'JavaScript', '2026-11-30'],
+  ['asana-testing', 'Playwright tests for a task board', 'TypeScript', '2026-10-06'],
+  ['imageTerm', 'Shows images by tag in the kitty terminal', 'Python', '2026-09-23'],
+  ['daily', 'Reminders from an iCal feed', '', '2026-09-19'],
+  ['welcomeTerm', 'Greeting, weather and market prices when a terminal opens', 'Python', '2026-09-17'],
+  ['Speed-Test', 'The same six algorithms timed in fifteen languages', 'Python', '2026-09-05'],
+  ['Taskboard-JS-', 'Task board in JavaScript, front and back, deployed with k3s', 'JavaScript', '2026-08-25'],
+  ['taskboard', 'Task board with a Flask API, deployed with k3s', 'Python', '2026-08-19'],
+  ['Youtube-Video-Downloader', 'Saves videos as MP4 or MP3 with FFmpeg', 'Python', '2026-08-12'],
+  ['Simple-Help', 'Voice helper that transcribes speech and opens links', 'Python', '2026-07-27'],
+  ['basic-C', 'C practice: sorting, structs, graphs', 'C', '2026-02-19'],
+];
+const EMPTY = 'No code yet';
+let pick = 'All';
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}); };
+const draw = () => {
+  const count = {};
+  for (const r of repos) { const k = r[2] || EMPTY; count[k] = (count[k] || 0) + 1; }
+  const langs = Object.keys(count).sort((a, b) => (a === EMPTY) - (b === EMPTY) || count[b] - count[a]);
+  if (pick !== 'All' && !count[pick]) pick = 'All';
+  $('filters').innerHTML = [['All', repos.length], ...langs.map(l => [l, count[l]])].map(([l, n]) =>
+    `<button type="button" data-l="${esc(l)}" aria-pressed="${l === pick}">${esc(l)} ${n}</button>`).join('');
+  $('list').innerHTML = repos.filter(r => pick === 'All' || (r[2] || EMPTY) === pick).map(([n, d, l, t]) =>
+    `<li><a href="https://github.com/guy5116/${encodeURIComponent(n)}"><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="l">${esc(l || EMPTY)}</span><time datetime="${esc(t)}">${esc(day(t))}</time></a></li>`).join('');
+};
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  pick = b.dataset.l; draw();
+  [...$('filters').children].find(x => x.dataset.l === pick)?.focus();
+});
+draw();
+const refresh = async () => {
+  const r = await fetch('https://api.github.com/users/guy5116/repos?per_page=100&sort=pushed');
+  if (!r.ok) return;
+  const mine = Object.fromEntries(repos.map(x => [x[0], x[1]]));
+  const live = (await r.json()).filter(x => !x.fork).map(x => [x.name, mine[x.name] || x.description || '', x.language || '', x.pushed_at.slice(0, 10)]);
+  if (live.length) { repos = live; draw(); $('asof').textContent = 'Repo list is live from GitHub.'; }
+};
+if (/\.github\.io$/.test(location.hostname)) refresh().catch(() => {});
+
+/* ---------- The board ---------- */
+const G = {
+  g: ['', '', '.####', '#...#', '#...#', '#...#', '.####', '....#', '.###.'],
+  u: ['', '', '#...#', '#...#', '#...#', '#...#', '.####'],
+  y: ['', '', '#...#', '#...#', '#...#', '#...#', '.####', '....#', '.###.'],
+  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+  1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+  6: ['.###.', '#....', '####.', '#...#', '#...#', '#...#', '.###.'],
+};
+const cv = $('board'), cx = cv.getContext('2d');
+let W, H, S, ox, wall, snake, food, eaten, hungry, spots, on = true, seen = true, over = 0;
+const near = c => { const x = c % W, o = []; if (x) o.push(c - 1); if (x < W - 1) o.push(c + 1); if (c >= W) o.push(c - W); if (c < W * (H - 1)) o.push(c + W); return o; };
+
+// steps from one cell to every other cell, around walls and the body
+const spread = (from, shut) => {
+  const d = new Int32Array(W * H).fill(-1), q = [from]; d[from] = 0;
+  for (let i = 0; i < q.length; i++) for (const n of near(q[i])) if (d[n] < 0 && !shut[n]) { d[n] = d[q[i]] + 1; q.push(n); }
+  return [d, q.length];
+};
+const drop = () => {
+  const taken = new Set(snake), free = spots.filter(c => !taken.has(c));
+  food = free[Math.random() * free.length | 0]; hungry = 0;
+};
+const start = () => {
+  const c = W * (H - 2) + (W >> 1);
+  snake = [c, c - 1, c - 2]; eaten = 0; over = 0; drop();
+};
+const step = () => {
+  if (over) { if (++over > 24) start(); return; }
+  const shut = Uint8Array.from(wall); for (const c of snake) shut[c] = 1;
+  const tail = snake[snake.length - 1]; shut[tail] = 0;
+  const way = spread(food, shut)[0];
+  const moves = near(snake[0]).filter(n => !shut[n]).map(n => {
+    const grows = n === food, end = grows ? tail : snake[snake.length - 2];
+    const after = Uint8Array.from(shut); after[snake[0]] = 1; after[tail] = grows ? 1 : 0; after[end] = 0;
+    const [d, room] = spread(n, after);
+    return {n, room, safe: d[end] > 0 && !(grows && room < 3), far: way[n] < 0 ? 1e9 : way[n], luck: Math.random()};
+  });
+  if (!moves.length) { over = 1; return; }
+  const safe = moves.filter(m => m.safe);
+  const best = safe.length ? safe.sort((a, b) => a.far - b.far || a.luck - b.luck)[0] : moves.sort((a, b) => b.room - a.room)[0];
+  snake.unshift(best.n);
+  if (best.n === food) { eaten++; drop(); } else { snake.pop(); if (++hungry > W * H) drop(); }
+};
+const paint = () => {
+  const css = getComputedStyle(cv), v = n => css.getPropertyValue(n);
+  // light-dark() only resolves on real properties, so read the food colour through one
+  cv.style.borderColor = 'var(--food)'; const red = getComputedStyle(cv).borderTopColor;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const box = (c, col, inset = 0) => { cx.fillStyle = col; cx.fillRect(ox + (c % W) * S + inset, (c / W | 0) * S + inset, S - inset * 2, S - inset * 2); };
+  wall.forEach((w, c) => w && box(c, css.color));
+  for (const c of snake) box(c, v('--body1'));
+  for (const c of snake) box(c, v('--body2'), Math.round(S * .2));
+  box(food, red);
+  $('score').textContent = eaten;
+};
+const build = () => {
+  const w = cv.clientWidth, small = w < 620, dpr = Math.min(3, devicePixelRatio || 1);
+  const words = small ? ['guy', '5116'] : ['guy5116'];
+  const wide = small ? 26 : 47, tall = small ? 20 : 9;
+  const px = Math.min(w / (wide + 4), 25);
+  S = Math.max(1, Math.floor(px * dpr)); W = Math.floor(w * dpr / S); H = tall + (small ? 9 : 10);
+  cv.width = Math.round(w * dpr); cv.height = H * S; cv.style.height = H * S / dpr + 'px';
+  ox = (cv.width - W * S) >> 1;
+  wall = new Uint8Array(W * H);
+  words.forEach((word, k) => {
+    // on wide screens the name starts on the same left edge as the text below it
+    let x = small ? (W - wide) >> 1 : Math.max(2, Math.min(W - wide - 2, Math.round((w - Math.min(1240, w - 40)) / 2 * dpr / S)));
+    for (const ch of word) { G[ch].forEach((row, y) => [...row].forEach((p, i) => { if (p === '#') wall[(y + 4 + k * 11) * W + x + i] = 1; })); x += 7; }
+  });
+  // food never lands in a sealed letter or a dead end
+  const [d] = spread(W * (H - 2) + (W >> 1), wall), bad = Uint8Array.from(d, x => x < 0 ? 1 : 0);
+  for (let more = true; more;) { more = false; bad.forEach((b, c) => { if (!b && near(c).filter(n => !bad[n]).length < 2) { bad[c] = 1; more = true; } }); }
+  spots = []; bad.forEach((b, c) => b || spots.push(c));
+  start();
+  for (let i = 0; i < 6000 && eaten < (small ? 45 : 90); i++) step(); // open mid-game
+  paint();
+};
+let last = 0;
+new ResizeObserver(() => { if (cv.clientWidth !== last) { last = cv.clientWidth; build(); } }).observe(cv);
+new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+new MutationObserver(paint).observe(document.documentElement, {attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+const label = () => { $('toggle').textContent = on ? 'Pause' : 'Play'; };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) on = false;
+label();
+$('toggle').addEventListener('click', () => { on = !on; label(); });
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect(), k = cv.width / r.width;
+  const x = ((e.clientX - r.left) * k - ox) / S, y = (e.clientY - r.top) * k / S, taken = new Set(snake);
+  const gap = c => Math.hypot(c % W + .5 - x, (c / W | 0) + .5 - y);
+  const free = spots.filter(c => !taken.has(c));
+  if (free.length) { food = free.reduce((a, b) => gap(b) < gap(a) ? b : a); hungry = 0; paint(); }
+});
+setInterval(() => { if (on && seen && !document.hidden && wall) { step(); paint(); } }, 70);
+}
+</script>
+</body>
+</html>
