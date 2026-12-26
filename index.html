@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>guy5116 on GitHub</title>
-<meta name="claude:search" content="A developer portfolio site for the GitHub account guy5116. The name is built from blocks on a live snake board where a computer plays and visitors can place the food. Below are featured projects with charts and screenshots, and a filterable list of every public repository. White, black, pure blue and red, like the original game.">
-<meta name="description" content="Projects by guy5116: a snake that teaches itself to play, a desktop music player, a fifteen-language speed test and more.">
+<meta name="claude:search" content="A developer portfolio site for the GitHub account guy5116. The name is built from blocks on a live snake board where a computer plays and visitors can place the food. Below are featured projects with charts and screenshots, and a filterable list of every public repository. Black and white with bands of blue and orange, and the snake drawn like the one in the game.">
+<meta name="description" content="Projects by guy5116: snake and pong players that teach themselves, a desktop music player, a fifteen-language speed test and more.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
@@ -13,8 +13,7 @@
   --bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#4a4a55,#b4b4c0);
   --rule:light-dark(#d5d5de,#33333d);--track:light-dark(#ececf2,#1d1d24);
   --blue:light-dark(#0000ff,#0000d6);--link:light-dark(#0000ff,#7fa8ff);--red:light-dark(#c80000,#ff4a3d);
-  /* the four colours below are the ones in snake.py */
-  --body1:#0000ff;--body2:#0064ff;--food:light-dark(#c80000,#e01010)}
+  --orange:#fb923c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -52,6 +51,13 @@ button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .snake .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
 .snake figcaption,.snake .note{color:#dbe2ff;font-size:15px;margin-top:12px}
 .snake .bars{grid-column:1/-1;--fill:#7f9cff;--best:#fff;--track:#0000a8;--soft:#dbe2ff}
+
+.pong{background:var(--orange);color:#000}
+.pong a{color:#000}
+.pong .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;align-items:center}
+.pong figure{order:-1}
+.pong figcaption,.pong .note{color:#2b1400;font-size:15px;margin-top:12px}
+.pong .bars{grid-column:1/-1;--fill:#7a3a05;--best:#000;--track:#e27a24;--soft:#2b1400}
 
 .bars li{display:grid;grid-template-columns:11.5em minmax(0,1fr) 7.2em;gap:16px;align-items:center;padding-block:7px}
 .bars i{display:block;height:22px;background:var(--track)}
@@ -99,7 +105,8 @@ footer a{color:#fff;font-size:clamp(24px,3.4vw,38px);font-weight:700;letter-spac
 footer p{font-size:15px;color:#dbe2ff}
 
 @media(max-width:860px){
-  .snake .wrap,.nusic .grid,.nusic .more,.pair .wrap{grid-template-columns:minmax(0,1fr)}
+  .pong figure{order:0}
+  .snake .wrap,.pong .wrap,.nusic .grid,.nusic .more,.pair .wrap{grid-template-columns:minmax(0,1fr)}
   .list a{grid-template-columns:minmax(0,1fr) auto}
   .list b{grid-column:1}.list time{grid-column:2;grid-row:1}
   .list .d{grid-column:1/-1;grid-row:2}.list .l{grid-column:1/-1;font-size:15px}
@@ -132,17 +139,34 @@ footer p{font-size:15px;color:#dbe2ff}
   <section class="snake band"><div class="wrap">
     <div class="copy">
       <h2>A snake that teaches itself to play</h2>
-      <p>A small neural network learns the basics from scratch. A second one, which sees the whole board, builds on it. After about 45 minutes of training on a normal CPU it averages 628 points out of a possible 765.</p>
+      <p>A small neural network learns the basics from scratch. A second one, which sees the whole board, builds on it. After less than an hour of training on a normal CPU it averages 729 points out of a possible 765.</p>
       <p>Written in Python with PyTorch, using Double DQN and then PPO.</p>
       <a href="https://github.com/guy5116/snake">See snake on GitHub</a>
     </div>
     <figure>
-      <img src="snake-late-game.png" width="940" height="480" alt="A late game at score 602: the snake fills most of the board, beside a panel showing how likely each move is">
-      <figcaption>A late game at 602 points. The panel shows why the network picked each move.</figcaption>
+      <img src="snake-late-game.png" width="1000" height="520" alt="A late game at score 700: the snake winds over 92% of the board, beside a panel showing how likely each move is">
+      <figcaption>A late game at 700 points, with 92% of the board filled. The panel shows why the network picked each move.</figcaption>
     </figure>
     <div class="bars">
       <ol id="scores"></ol>
       <p class="note">Average score per player. A full bar is a perfect game of 765.</p>
+    </div>
+  </div></section>
+
+  <section class="pong band"><div class="wrap">
+    <div class="copy">
+      <h2>Pong, learned by playing against itself</h2>
+      <p>One small network plays both sides and guesses where the ball will land. It took two hours to train on a laptop without a graphics card.</p>
+      <p>Its toughest opponent calculates the exact landing spot of every ball. The network never met it in training, and still wins about three points out of five.</p>
+      <a href="https://github.com/guy5116/pong">See pong on GitHub</a>
+    </div>
+    <figure>
+      <img src="pong-window.webp" width="1160" height="700" loading="lazy" alt="The pong window: a blue and an orange paddle, hills along the goal lines showing where the network expects the ball, and a panel with its chances and neurons">
+      <figcaption>The hills along the edges are the network's guesses. A narrow peak means it is sure.</figcaption>
+    </figure>
+    <div class="bars">
+      <ol id="rivals"></ol>
+      <p class="note">Points the network wins against three hand-written players, over 4,000 points each. The follower keeps level with the ball, the predictor knows where it will land, and the expert also aims away from the other player.</p>
     </div>
   </div></section>
 
@@ -208,7 +232,7 @@ footer p{font-size:15px;color:#dbe2ff}
 
 <footer><div class="wrap">
   <a href="https://github.com/guy5116">github.com/guy5116</a>
-  <p>On GitHub since October 2022.<br><span id="asof">Repo list as of December 22, 2026.</span></p>
+  <p>On GitHub since October 2022.<br><span id="asof">Repo list as of December 26, 2026.</span></p>
 </div></footer>
 
 <script>
@@ -219,7 +243,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 /* ---------- Charts ---------- */
 const bars = (id, max, rows) => $(id).innerHTML = rows.map(([name, n, text, hit]) =>
   `<li${hit ? ' class="hit"' : ''}><span>${name}</span><i style="--w:${n / max * 100}%"></i><b>${text ?? n}</b></li>`).join('');
-bars('scores', 765, [['First version', 108], ['Hand-written rule', 385], ['Small network', 389], ['Board network', 628, 628, 1]]);
+bars('scores', 765, [['First version', 108], ['Hand-written rule', 592], ['Small network', 620], ['Board network', 729, 729, 1]]);
+bars('rivals', 100, [['Follower', 99.9, '99.9%'], ['Predictor', 99.6, '99.6%'], ['Expert', 59.3, '59.3%', 1]]);
 bars('speeds', 215, [['C', 8, '8 hr'], ['Go', 8.18, '8 hr 11 min'], ['Rust', 8.37, '8 hr 22 min'], ['Java', 8.8, '8 hr 48 min'],
   ['C++', 9.6, '9 hr 36 min'], ['JavaScript', 14.47, '14 hr 28 min'], ['Lua', 52, '2 days 4 hr'], ['Python', 215, '8 days 23 hr', 1]]);
 bars('models', 100, [['XGBoost', 71.1, 71.1, 1], ['Random forest', 66.9], ['SVM', 63.7], ['Extra trees', 63.4], ['Decision tree', 62.3], ['KNN', 61.4]]);
@@ -228,8 +253,9 @@ bars('models', 100, [['XGBoost', 71.1, 71.1, 1], ['Random forest', 66.9], ['SVM'
    This saved copy is always shown first. Where the page is allowed to reach GitHub
    (for example on GitHub Pages), refresh() replaces it with the live list. */
 let repos = [
-  ['guy5116.github.io', 'This site', 'HTML', '2026-12-22'],
-  ['snake', 'A neural network that learns to play Snake', 'Python', '2026-12-22'],
+  ['guy5116.github.io', 'This site', 'HTML', '2026-12-26'],
+  ['pong', 'A neural network that learns Pong by playing itself', 'Python', '2026-12-23'],
+  ['snake', 'A neural network that learns to play Snake', 'Python', '2026-12-23'],
   ['nusic', 'Desktop music player built with Electron', 'TypeScript', '2026-12-19'],
   ['cpp-learning', 'Learning C++', '', '2026-12-05'],
   ['DataMining-Census-Project', 'Six models predicting income from census data', 'Python', '2026-12-01'],
@@ -268,7 +294,7 @@ const refresh = async () => {
   const r = await fetch('https://api.github.com/users/guy5116/repos?per_page=100&sort=pushed');
   if (!r.ok) return;
   const mine = Object.fromEntries(repos.map(x => [x[0], x[1]]));
-  const live = (await r.json()).filter(x => !x.fork).map(x => [x.name, mine[x.name] || x.description || '', x.language || '', x.pushed_at.slice(0, 10)]);
+  const live = (await r.json()).filter(x => !x.fork).map(x => [x.name, mine[x.name] || x.description || '', x.language || '', new Date(x.pushed_at).toLocaleDateString('en-CA')]);
   if (live.length) { repos = live; draw(); $('asof').textContent = 'Repo list is live from GitHub.'; }
 };
 if (/\.github\.io$/.test(location.hostname)) refresh().catch(() => {});
@@ -317,16 +343,32 @@ const step = () => {
   snake.unshift(best.n);
   if (best.n === food) { eaten++; drop(); } else { snake.pop(); if (++hungry > W * H) drop(); }
 };
+// drawn like the game: a tube fading from violet to teal, a yellow head and a green tail
+const BODY = [[132, 120, 255], [56, 136, 246], [14, 140, 128]];
+const shade = t => { const i = t < .5 ? 0 : 1, f = t * 2 - i; return `rgb(${BODY[i].map((v, k) => Math.round(v + (BODY[i + 1][k] - v) * f))})`; };
+const dot = (x, y, r, col) => { cx.fillStyle = col; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); };
 const paint = () => {
-  const css = getComputedStyle(cv), v = n => css.getPropertyValue(n);
-  // light-dark() only resolves on real properties, so read the food colour through one
-  cv.style.borderColor = 'var(--food)'; const red = getComputedStyle(cv).borderTopColor;
   cx.clearRect(0, 0, cv.width, cv.height);
-  const box = (c, col, inset = 0) => { cx.fillStyle = col; cx.fillRect(ox + (c % W) * S + inset, (c / W | 0) * S + inset, S - inset * 2, S - inset * 2); };
-  wall.forEach((w, c) => w && box(c, css.color));
-  for (const c of snake) box(c, v('--body1'));
-  for (const c of snake) box(c, v('--body2'), Math.round(S * .2));
-  box(food, red);
+  const X = c => ox + (c % W + .5) * S, Y = c => ((c / W | 0) + .5) * S;
+  cx.fillStyle = getComputedStyle(cv).color;
+  wall.forEach((w, c) => w && cx.fillRect(ox + (c % W) * S, (c / W | 0) * S, S, S));
+  cx.lineWidth = S * .7; cx.lineCap = 'butt'; cx.lineJoin = 'round';
+  const end = snake.length - 1;
+  // each cell's piece runs from edge to edge, a little past it so no seam shows
+  const past = .5 + 1 / S, edge = (a, b) => [X(a) + (X(b) - X(a)) * past, Y(a) + (Y(b) - Y(a)) * past];
+  for (let i = end - 1; i > 0; i--) {
+    cx.strokeStyle = shade(i / end);
+    cx.beginPath(); cx.moveTo(...edge(snake[i], snake[i + 1])); cx.lineTo(X(snake[i]), Y(snake[i])); cx.lineTo(...edge(snake[i], snake[i - 1])); cx.stroke();
+  }
+  // both point along +x, then turn to face from one cell to the next
+  const at = (c, from, to, art) => { cx.save(); cx.translate(X(c), Y(c)); cx.rotate(Math.atan2(Y(to) - Y(from), X(to) - X(from))); art(); cx.restore(); };
+  at(snake[end], snake[end - 1], snake[end], () => { cx.fillStyle = '#3fd58c'; cx.beginPath(); cx.moveTo(-S * .5, -S * .35); cx.lineTo(S * .45, 0); cx.lineTo(-S * .5, S * .35); cx.fill(); });
+  at(snake[0], snake[1], snake[0], () => {
+    cx.fillStyle = '#ffd140'; cx.beginPath(); cx.roundRect(-S * .5, -S * .5, S, S, S * .3); cx.fill();
+    for (const y of [-.22, .22]) { dot(S * .16, S * y, S * .15, '#0a0c12'); dot(S * .21, S * (y - .04), S * .05, '#fff'); }
+  });
+  dot(X(food), Y(food) + S * .06, S * .42, '#ff5a5f');
+  cx.fillStyle = '#4fae4a'; cx.beginPath(); cx.ellipse(X(food) + S * .14, Y(food) - S * .4, S * .2, S * .1, -.5, 0, 7); cx.fill();
   $('score').textContent = eaten;
 };
 const build = () => {
